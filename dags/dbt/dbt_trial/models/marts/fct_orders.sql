@@ -1,0 +1,10 @@
+select 
+order_items.*,
+order_items_summary.gross_items_sales_amount,
+order_items_summary.item_discount_amount
+from 
+{{ ref('stg_tpch_orders') }} as order_items
+join 
+{{ ref('int_order_items_summary') }} as order_items_summary
+on order_items.order_key = order_items_summary.order_key
+order by order_items.order_date
